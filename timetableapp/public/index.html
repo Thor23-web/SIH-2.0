@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timetable Manager</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        margin: 0;
+        padding: 2rem;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      nav a {
+        margin-right: 1rem;
+        text-decoration: none;
+        color: #0b57d0;
+      }
+      .hidden {
+        display: none;
+      }
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      button {
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        background: #fff;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #0b57d0;
+        color: #fff;
+        border-color: #0b57d0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Timetable Manager</h1>
+      <div>
+        <span id="user-name" class="hidden"></span>
+        <button id="login-btn" class="primary">Login</button>
+        <button id="logout-btn" class="hidden">Logout</button>
+      </div>
+    </header>
+    <nav id="app-nav" class="hidden">
+      <a href="dashboard.html">Dashboard</a> <a href="course.html">Courses</a>
+      <a href="rooms.html">Rooms</a> <a href="faculty.html">Faculty</a>
+      <a href="batches.html">Batches</a>
+      <a href="timeslots.html">Time Slots</a>
+      <a href="timetable.html">Timetable</a> <a href="gallery.html">Gallery</a>
+      <a href="review.html">Reviews</a>
+      <a href="studentview.html">Student View</a>
+    </nav>
+    <main>
+      <section id="welcome" class="card">
+        <h2>Welcome</h2>
+        <p id="welcome-text">
+          Please log in to manage timetables and resources.
+        </p>
+        <div>
+          <button
+            id="go-dashboard"
+            class="primary hidden"
+            onclick="location.href='dashboard.html'"
+          >
+            Go to Dashboard
+          </button>
+        </div>
+      </section>
+      text
+      <section class="card">
+        <h3>Quick Actions</h3>
+        <div>
+         <a  href="dashboard.html"
+            class="flex items-center gap-3 px-4 py-2 rounded-lg bg-emerald-50 text-emerald-500 font-semibold"
+            href="#"
+          >
+          
+            <span class="material-symbols-outlined">dashboard</span>
+            <span>Dashboard</span>
+            
+          </a>
+          <button onclick="location.href='signup.html'">Sign up</button>
+          <button onclick="location.href='dashboard.html'">
+            Open Dashboard
+          </button>
+        </div>
+      </section>
+    </main>
+    <script type="module" defer>
+      import { api } from "./js/api.js";
+      const userNameEl = document.getElementById("user-name");
+      const loginBtn = document.getElementById("login-btn");
+      const logoutBtn = document.getElementById("logout-btn");
+      const appNav = document.getElementById("app-nav");
+      const welcomeText = document.getElementById("welcome-text");
+      const goDashboard = document.getElementById("go-dashboard");
+      async function refreshSession() {
+        try {
+          const { user } = await api.get("/auth/me");
+          if (user) {
+            userNameEl.textContent = user.name || user.email || "";
+            userNameEl.classList.remove("hidden");
+            loginBtn.classList.add("hidden");
+            logoutBtn.classList.remove("hidden");
+            appNav.classList.remove("hidden");
+            welcomeText.textContent =
+              "Logged in as " + (user.name || user.email) + ".";
+            goDashboard.classList.remove("hidden");
+          } else {
+            userNameEl.classList.add("hidden");
+            loginBtn.classList.remove("hidden");
+            logoutBtn.classList.add("hidden");
+            appNav.classList.add("hidden");
+            welcomeText.textContent =
+              "Please log in to manage timetables and resources.";
+            goDashboard.classList.add("hidden");
+          }
+        } catch (err) {
+          userNameEl.classList.add("hidden");
+          loginBtn.classList.remove("hidden");
+          logoutBtn.classList.add("hidden");
+          appNav.classList.add("hidden");
+          welcomeText.textContent =
+            "Please log in to manage timetables and resources.";
+          goDashboard.classList.add("hidden");
+        }
+      } // If /auth/me fails, treat as logged out userNameEl.classList.add('hidden'); loginBtn.classList.remove('hidden'); logoutBtn.classList.add('hidden'); appNav.classList.add('hidden'); welcomeText.textContent = 'Please log in to manage timetables and resources.'; goDashboard.classList.add('hidden'); } } loginBtn.addEventListener('click', () => { location.href = 'login.html'; }); logoutBtn.addEventListener('click', async () => { try { await api.post('/auth/logout'); } catch {} await refreshSession(); }); refreshSession();
+    </script>
+  </body>
+</html>

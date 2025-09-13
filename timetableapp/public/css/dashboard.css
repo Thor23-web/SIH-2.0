@@ -1,0 +1,52 @@
+:root {
+--emerald-500: #10b981;
+--emerald-50: #ecfdf5;
+--neutral-0: #ffffff;
+--neutral-50: #f8fafc;
+--neutral-100: #f1f5f9;
+--neutral-200: #e2e8f0;
+--neutral-400: #94a3b8;
+--neutral-500: #64748b;
+--neutral-700: #334155;
+--neutral-800: #1e293b;
+--red-500: #ef4444;
+--red-100: #fee2e2;
+--green-500: #22c55e;
+--green-100: #dcfce7;
+}
+
+body {
+font-family: "Spline Sans", sans-serif;
+}
+
+.h1 {
+font-size: 36px;
+font-weight: 700;
+line-height: 1.2;
+}
+
+.h2 {
+font-size: 28px;
+font-weight: 700;
+line-height: 1.2;
+}
+
+.h3 {
+font-size: 20px;
+font-weight: 600;
+line-height: 1.2;
+}
+
+.body {
+font-size: 16px;
+}
+
+.caption {
+font-size: 12px;
+}
+
+.soft-shadow {
+box-shadow:
+0 4px 6px -1px rgb(0 0 0 / 0.1),
+0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
